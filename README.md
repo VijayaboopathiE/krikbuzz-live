@@ -33,8 +33,10 @@ Build a responsive cricket platform that provides real-time match updates, AI-po
 | Version Control | Git, GitHub |
 
 
-##System Architecture
-<img width="810" height="1002" alt="image" src="https://github.com/user-attachments/assets/81e7129b-a104-40be-92a4-45bf7863eb24" />
+## System Architecture
+
+
+<img width="400" height="300" alt="image" src="https://github.com/user-attachments/assets/81e7129b-a104-40be-92a4-45bf7863eb24" />
 
 
 ## Project Status
