@@ -32,6 +32,17 @@ Build a responsive cricket platform that provides real-time match updates, AI-po
 | Testing | JUnit, Mockito, Postman, k6 |
 | Version Control | Git, GitHub |
 
+
+##System Architecture
+flowchart TD
+    U[User] --> F[React Frontend]
+    F <-->|REST API| B[Spring Boot]
+    F <-->|WebSocket| B
+    B <--> D[(PostgreSQL)]
+    S[Ball Simulator] --> B
+    B <--> A[AI Service]
+
+
 ## Project Status
 
 Under active development.
