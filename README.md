@@ -34,13 +34,7 @@ Build a responsive cricket platform that provides real-time match updates, AI-po
 
 
 ##System Architecture
-flowchart TD
-    U[User] --> F[React Frontend]
-    F <-->|REST API| B[Spring Boot]
-    F <-->|WebSocket| B
-    B <--> D[(PostgreSQL)]
-    S[Ball Simulator] --> B
-    B <--> A[AI Service]
+<img width="810" height="1002" alt="image" src="https://github.com/user-attachments/assets/81e7129b-a104-40be-92a4-45bf7863eb24" />
 
 
 ## Project Status
