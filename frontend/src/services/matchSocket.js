@@ -1,4 +1,6 @@
-const WS_URL = "ws://localhost:8080/ws";
+import { API_ORIGIN } from "./matchApi.js";
+
+const WS_URL = `${API_ORIGIN.replace(/^http/, "ws")}/ws`;
 
 export function connectMatchSocket(
   matchId,

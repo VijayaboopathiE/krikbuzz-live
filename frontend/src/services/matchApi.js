@@ -1,5 +1,11 @@
-const BASE_URL = "http://localhost:8080/api";
+export const API_ORIGIN = (
+  import.meta.env.VITE_API_BASE_URL ||
+  (import.meta.env.DEV
+    ? "http://localhost:8080"
+    : window.location.origin)
+).replace(/\/+$/, "");
 
+const BASE_URL = `${API_ORIGIN}/api`;
 export async function getMatch(matchId) {
   const response = await fetch(
     `${BASE_URL}/matches/${matchId}`
