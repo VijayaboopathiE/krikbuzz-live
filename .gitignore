@@ -1,0 +1,32 @@
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Credentials
+*.pem
+*.key
+*.p12
+*.jks
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# Frontend
+node_modules/
+dist/
+
+# Backend
+target/
+
+# Deployment
+.vercel/
+
+# Logs
+*.log
+
+# Operating system
+.DS_Store
+Thumbs.db
