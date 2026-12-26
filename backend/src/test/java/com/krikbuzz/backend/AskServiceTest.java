@@ -30,6 +30,7 @@ import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
+import com.krikbuzz.backend.simulator.BallSimulator;
 
 @ExtendWith(MockitoExtension.class)
 class AskServiceTest {
@@ -51,6 +52,9 @@ class AskServiceTest {
 
     @Mock(answer = Answers.RETURNS_SELF)
     private TypedQuery<Object[]> query;
+
+    @Mock
+    private BallSimulator ballSimulator;
 
     @InjectMocks
     private AskService askService;
@@ -191,7 +195,10 @@ class AskServiceTest {
                 "What is the score?"
         );
 
-        assertEquals(UNKNOWN, response.getAnswer());
+        assertEquals(
+                "India are 120/3 in 15.0 overs.",
+                response.getAnswer()
+        );
     }
 
     @Test

@@ -437,4 +437,35 @@ public class BallSimulator {
             boolean overCompleted,
             boolean inningsCompleted
     ) {}
+
+    public java.util.Optional<String> currentBatters(
+            String matchId, Innings innings) {
+
+        if (innings.isCompleted()) {
+            return java.util.Optional.empty();
+        }
+
+        List<Player> team = playerRepository
+                .findByMatch_IdAndTeamNameOrderByBattingOrderAsc(
+                        matchId,
+                        innings.getBattingTeam()
+                );
+
+        if (team.size() < innings.getWickets() + 2) {
+            return java.util.Optional.empty();
+        }
+
+        Ball last = ballRepository
+                .findTopByMatch_IdOrderBySeqDesc(matchId)
+                .filter(b -> innings.getId()
+                        .equals(b.getInnings().getId()))
+                .orElse(null);
+
+        Player[] pair = determineBatters(team, innings, last);
+
+        return java.util.Optional.of(
+                "On strike: " + pair[0].getName()
+                        + ". Non-striker: " + pair[1].getName() + "."
+        );
+    }
 }

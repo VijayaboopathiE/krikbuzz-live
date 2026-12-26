@@ -1,0 +1,48 @@
+.upcoming-matches.schedule-page {
+  min-width: 0;
+  padding: 0;
+}
+
+.upcoming-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.upcoming-head h3 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.upcoming-head button {
+  border: none;
+  background: transparent;
+  color: #64f0b1;
+  min-height: 44px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.upcoming-head button:hover {
+  color: #ffffff;
+}
+
+.upcoming-matches .schedule-list {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+
+.upcoming-matches .schedule-card p {
+  margin: 0;
+}
+
+@media (max-width: 767px) {
+  .upcoming-matches.schedule-page {
+    padding-bottom: calc(
+      84px + env(safe-area-inset-bottom)
+    );
+  }
+}

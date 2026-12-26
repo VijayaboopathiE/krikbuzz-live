@@ -1,0 +1,89 @@
+.fan-chat .chat-history {
+  max-height: 320px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #305244 transparent;
+  padding-right: 5px;
+}
+
+.chat-history li {
+  padding: 10px 0;
+  border-bottom: 1px solid #24302d;
+}
+
+.chat-user {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.chat-user strong {
+  overflow-wrap: anywhere;
+}
+
+.chat-user span {
+  font-size: 10px;
+  color: #829790;
+  white-space: nowrap;
+}
+
+.chat-form {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.chat-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid #293c35;
+  border-radius: 8px;
+  background: #0b1210;
+  color: #ffffff;
+  outline: none;
+  font-size: 14px;
+  font-family: inherit;
+}
+
+.chat-form input:focus {
+  border-color: #64f0b1;
+}
+
+.chat-form input::placeholder {
+  color: #829790;
+}
+
+.fan-zone .chat-form button {
+  background: #64f0b1;
+  color: #071611;
+  border: none;
+  padding: 0 16px;
+  font-weight: 700;
+  border-radius: 8px;
+}
+
+.fan-zone .chat-form button:hover {
+  background: #48d99b;
+  color: #071611;
+}
+
+.fan-zone .chat-form button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.chat-error {
+  color: #ff9b9b;
+  font-size: 12px;
+  margin-top: 10px;
+}
+
+.chat-empty {
+  color: #94a3a3;
+  text-align: center;
+  font-size: 13px;
+  padding: 20px;
+}
