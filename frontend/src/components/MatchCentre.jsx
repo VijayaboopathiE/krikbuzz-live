@@ -4,8 +4,9 @@ import LiveMatchCard from "./LiveMatchCard.jsx";
 import UpcomingMatches from "./UpcomingMatches.jsx";
 import Scorecard from "./Scorecard.jsx";
 import useLiveMatch from "../hooks/useLiveMatch.js";
+import AdminDashboard from "./AdminDashboard.jsx";
 
-function MatchCentre({ onSchedule }) {
+function MatchCentre({ onSchedule, adminToken }) {
   const [detail, setDetail] = useState(null);
 
   const live = useLiveMatch("demo");
@@ -55,6 +56,13 @@ function MatchCentre({ onSchedule }) {
         </p>
       </div>
 
+
+      {adminToken && (
+        <AdminDashboard
+          token={adminToken}
+          live={live}
+        />
+      )}
       <div className="match-layout">
         <div className="match-primary">
 

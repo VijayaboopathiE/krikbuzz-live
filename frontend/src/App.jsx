@@ -7,14 +7,25 @@ import AiAssistant from "./components/AiAssistant.jsx";
 import Login from "./components/Login.jsx";
 
 // Expiry controls the UI only. Spring Security verifies JWTs on protected requests.
-function expiresAt(token) {
+function readClaims(token) {
+  if (!token) return null;
+
   try {
-    const payload = token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/");
-    const { exp } = JSON.parse(atob(payload));
-    return Number.isFinite(exp) ? exp * 1000 : 0;
+    const payload = token
+      .split(".")[1]
+      .replace(/-/g, "+")
+      .replace(/_/g, "/");
+
+    return JSON.parse(atob(payload));
   } catch {
-    return 0;
+    return null;
   }
+}
+
+function expiresAt(token) {
+  const exp = readClaims(token)?.exp;
+
+  return Number.isFinite(exp) ? exp * 1000 : 0;
 }
 
 function readSession() {
@@ -89,7 +100,14 @@ function App() {
       />
       <main>
         {activeTab === "live" && (
-          <MatchCentre onSchedule={() => setActiveTab("schedule")} />
+          <MatchCentre
+            adminToken={
+              readClaims(token)?.role === "ADMIN"
+                ? token
+                : null
+            }
+            onSchedule={() => setActiveTab("schedule")}
+          />
         )}
         {activeTab === "schedule" && (
           <Schedule onLive={() => setActiveTab("live")} />
